@@ -1,0 +1,44 @@
+{
+  "name": "agent-sandbox",
+  "version": "0.1.0",
+  "description": "Run model-generated code without handing it your machine. Process isolation, enforceable timeouts, output caps \u2014 and a demonstration of why node:vm is not a security boundary.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Muhammad Waqas",
+  "keywords": [
+    "sandbox",
+    "code-execution",
+    "llm",
+    "ai-agents",
+    "security",
+    "isolation",
+    "vm"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "demo": "npm run build && node dist/demo.js",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
